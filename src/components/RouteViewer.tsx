@@ -13,7 +13,8 @@ import { IconArrowLeft, IconExternalLink } from "@tabler/icons-react";
 import type { Build, Route } from "../types";
 import { MAP_BY_ID } from "../data/maps";
 import { href } from "../lib/router";
-import { CREEP_HELPER } from "../game/heroes";
+import { CREEP_HELPER, RACE_LABEL } from "../game/heroes";
+import { GameIcon } from "./GameIcon";
 import type { Author } from "../cloud/types";
 import { MapCanvas } from "./MapCanvas";
 import { CreepRoute } from "./CreepRoute";
@@ -125,6 +126,13 @@ export function RouteViewer({
           <IconArrowLeft size={14} stroke={2.5} />
           {map.name}
         </Anchor>
+        {route.race && (
+          <span className={chips.chip} title={`${RACE_LABEL[route.race]} vs ${route.vs === "any" ? "any" : RACE_LABEL[route.vs]}`}>
+            <GameIcon name={route.race} size={18} alt={RACE_LABEL[route.race]} />
+            vs
+            {route.vs === "any" ? " any" : <GameIcon name={route.vs} size={18} alt={RACE_LABEL[route.vs]} />}
+          </span>
+        )}
         {author && (
           <Group gap={6}>
             <Avatar
@@ -279,8 +287,7 @@ export function RouteViewer({
         }
         side={
           <>
-            <HeroMatchup route={route} />
-            <LevelBar map={map} route={route} compact />
+            <LevelBar map={map} route={route} />
             {routeWindow}
           </>
         }

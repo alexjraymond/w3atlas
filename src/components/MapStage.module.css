@@ -29,18 +29,28 @@
 
 .body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--side, 400px);
+  grid-template-columns: minmax(0, 1fr) var(--side, 380px);
   gap: 12px;
   padding: 12px;
   min-height: 0;
 }
 
-/* the map keeps its aspect and fits the free area; every camp stays visible and clickable */
+/* setup (Hero & matchup) on the left: not needed at a glance */
+.body[data-left] {
+  grid-template-columns: var(--left, 250px) minmax(0, 1fr) var(--side, 380px);
+}
+.left {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* the map keeps its aspect and fits the free area, pushed against the route column so the eye
+   travels the shortest way between a camp and its stop; every camp stays visible and clickable */
 .mapArea {
   container-type: size;
   min-height: 0;
   display: grid;
-  place-items: center;
+  place-items: center end;
 }
 .mapBox {
   /* leave room for the legend under the map */
@@ -62,6 +72,7 @@
 
 @media (max-width: 75em) {
   .body {
-    --side: 350px;
+    --side: 340px;
+    --left: 220px;
   }
 }

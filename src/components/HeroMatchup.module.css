@@ -280,3 +280,16 @@ button.slot[data-filled]:hover::after {
     gap: 3px;
   }
 }
+
+/* narrow column (desktop left rail): you on one row, opponent on the next */
+@container (max-width: 420px) {
+  .vs {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .circle {
+    width: 38px;
+    height: 38px;
+  }
+}

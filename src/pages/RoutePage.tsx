@@ -313,14 +313,14 @@ export function RoutePage({ routeId }: { routeId: string }) {
 
   const routeTools = (
     <Group
-      gap={8}
+      gap={6}
       p={12}
       pb={10}
       wrap="wrap"
       style={{ borderBottom: "2px solid var(--w-edge)" }}
     >
       <Button
-        size="xs"
+        size="compact-sm"
         variant={placing === "waypoint" ? "filled" : "default"}
         leftSection={<IconMapPin size={14} />}
         onClick={() => togglePlacing("waypoint")}
@@ -328,7 +328,7 @@ export function RoutePage({ routeId }: { routeId: string }) {
         {placing === "waypoint" ? "Cancel" : "Waypoint"}
       </Button>
       <Button
-        size="xs"
+        size="compact-sm"
         variant={placing === "note" ? "filled" : "default"}
         leftSection={<IconNote size={14} />}
         onClick={() => togglePlacing("note")}
@@ -337,7 +337,7 @@ export function RoutePage({ routeId }: { routeId: string }) {
       </Button>
       {route.steps.length > 0 && (
         <Button
-          size="xs"
+          size="compact-sm"
           variant="default"
           onClick={() =>
             setExpanded(
@@ -349,7 +349,7 @@ export function RoutePage({ routeId }: { routeId: string }) {
         </Button>
       )}
       <Button
-        size="xs"
+        size="compact-sm"
         variant="default"
         leftSection={<IconRestore size={14} />}
         disabled={!route.steps.length && !route.mapNotes.length}
@@ -385,16 +385,6 @@ export function RoutePage({ routeId }: { routeId: string }) {
     >
       {routeTools}
       {stopList}
-      <Text
-        size="xs"
-        c="dimmed"
-        px={12}
-        py={10}
-        style={{ borderTop: "2px solid var(--w-edge)" }}
-      >
-        XP is what the hero earns at its level at that moment. A boxed group
-        dies in any order.
-      </Text>
     </Win>
   );
 
@@ -578,7 +568,7 @@ export function RoutePage({ routeId }: { routeId: string }) {
       <Stack gap="md" px="xs" pb={96}>
         {header}
         {setupWindow}
-        <LevelBar map={map} route={route} compact />
+        <LevelBar map={map} route={route} compact onSkillsChange={(skills) => patch({ skills })} />
         <Win title={`Map · ${map.name}`} tone="sky" bodyStyle={{ padding: 6 }}>
           {mapCanvas}
           <Text size="sm" fw={700} c="dimmed" mt={8}>
@@ -683,10 +673,10 @@ export function RoutePage({ routeId }: { routeId: string }) {
       <MapStage
         map={map}
         top={hud}
+        left={setupWindow}
         side={
           <>
-            {setupWindow}
-            <LevelBar map={map} route={route} compact />
+            <LevelBar map={map} route={route} onSkillsChange={(skills) => patch({ skills })} />
             {routeWindow}
           </>
         }

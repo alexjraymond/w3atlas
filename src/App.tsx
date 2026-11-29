@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import '@mantine/core/styles.css'
 import './index.css'
 import { MantineProvider } from '@mantine/core'
@@ -15,6 +16,11 @@ import { PublicRoutePage } from './pages/PublicRoutePage'
 
 function Page() {
   const loc = useLocation()
+  // a new page starts at the top, like a normal link (hash routing would keep the old scroll)
+  const pageKey = window.location.hash.split('?')[0]
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pageKey])
   switch (loc.page) {
     case 'map':
       return <MapPage key={loc.mapId} mapId={loc.mapId} />
